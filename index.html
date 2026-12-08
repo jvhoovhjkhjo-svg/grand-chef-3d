@@ -4,8 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Grand Chef Hotel 3D — Culinary Tycoon</title>
-    <script type="module" crossorigin src="/assets/index-2ykRI1pv.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BOigqaqK.css">
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div id="canvas-container"></div>
@@ -54,10 +53,34 @@
         <button class="hud-btn express-glow" id="btn-quick-cook" title="Instant Express Cook helper for nearby order!">
           <span>⚡</span> Smart Prep [Q]
         </button>
+        <button class="hud-btn chat-glow" id="btn-toggle-chat" title="Toggle Live Kitchen Chat [T]">
+          <span>💬</span> Chat <span class="badge-dot" id="chat-unread-dot" style="display:none;">0</span>
+        </button>
         <button class="hud-btn icon-only" id="btn-camera" title="Switch Camera View [C]">🎥</button>
         <button class="hud-btn icon-only" id="btn-mute" title="Toggle Sound">🔊</button>
       </div>
     </header>
+
+    <!-- Live Real-Time Kitchen Chat Dock (Right Side) -->
+    <aside id="chat-dock" class="chat-dock">
+      <div class="chat-header">
+        <span>💬 Live Kitchen Chat</span>
+        <button class="close-mini" id="btn-minimize-chat" title="Minimize Chat">_</button>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg system">👨‍🍳 Press <b>[T]</b> to type or click a quick kitchen callout below!</div>
+      </div>
+      <div class="chat-quick-row">
+        <button class="quick-chat-chip" data-msg="🔥 Need Grill!">🔥 Grill!</button>
+        <button class="quick-chat-chip" data-msg="🍽️ Plating now!">🍽️ Plating!</button>
+        <button class="quick-chat-chip" data-msg="🛎️ Order Up!">🛎️ Order Up!</button>
+        <button class="quick-chat-chip" data-msg="👏 Nice job Chef!">👏 Nice!</button>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" maxlength="160" autocomplete="off" placeholder="Message chefs... [Press T]" />
+        <button type="submit" class="chat-send-btn">Send</button>
+      </form>
+    </aside>
 
     <!-- Active Customer Orders Ticket Rail (Left Side) -->
     <aside id="orders-rail">
@@ -227,5 +250,6 @@
       </div>
     </div>
 
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
